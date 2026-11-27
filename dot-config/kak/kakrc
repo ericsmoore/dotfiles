@@ -75,5 +75,6 @@ map global goto p "<esc>:bp<ret>" -docstring "previous buffer"
 # Q: it should actually be gw and Gw for consistency
 # but I don't think there's a GOTO (goto-extend) mode..?
 # not without a hook on g/G press updating an option
-map global goto w "<esc>:enter_jump_mode_with_replace_select_mode<ret>" -docstring "jump word"
-map global goto W "<esc>:enter_jump_mode_with_extend_select_mode<ret>"  -docstring "jump word"
+map global goto w "<esc>:jump_mode_replace<ret>" -docstring "jump mode"
+map global goto <a-w> "<esc>:jump_mode_append<ret>" -docstring "jump mode append"
+map global goto W "<esc>:jump_mode_extend<ret>"  -docstring "jump mode extend"

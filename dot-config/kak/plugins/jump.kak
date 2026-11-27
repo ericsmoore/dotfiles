@@ -8,7 +8,8 @@
 # doc: yes
 # tests: no
 #
-# modified to hide commands
+# modified by Eric Moore
+# see <esmoore.com/thoughts/kakoune-chronicles-3/>
 declare-option range-specs jump_ranges
 declare-option str-to-str-map jump_label_selection_map
 declare-option str-list jump_selections
@@ -42,7 +43,7 @@ declare-option str-list jump_labels \
 
 set-face global JumpLabel 'black,bright-yellow+F'
 
-define-command -hidden enter_jump_mode_with_replace_select_mode %{
+define-command -hidden jump_mode_replace %{
   enter_jump_mode 'jump (replace):' %{
     try %{
       execute-keys -save-regs 's' '<esc><a-,>"sZz"s<a-z>a<esc>'
@@ -52,29 +53,28 @@ define-command -hidden enter_jump_mode_with_replace_select_mode %{
   }
 }
 
-define-command -hidden enter_jump_mode_with_extend_select_mode %{
+define-command -hidden jump_mode_extend %{
   enter_jump_mode 'jump (extend):' %{
     execute-keys -save-regs 's' '<esc>"sZ,<a-z>u"s<a-z>a<esc>'
   }
 }
 
-define-command -hidden enter_jump_mode_with_append_select_mode %{
+define-command -hidden jump_mode_append %{
   enter_jump_mode 'jump (append):' %{
     execute-keys -save-regs 's' '<esc>"sZz"s<a-z>a<esc>'
   }
 }
 
 define-command -hidden enter_jump_mode -params 2 %{
-  create_jump_state_from_words_in_viewport
-  create_jump_label_selection_map_option_buffer
-  execute-keys 'ga'
+  create_word_selections
+  create_jump_map_buffer
   render_jump_labels
   open_jump_prompt %arg{1} %arg{2}
 }
 
 define-command -hidden exit_jump_mode %{
   unrender_jump_labels
-  close_jump_label_selection_map_option_buffer
+  close_jump_map_buffer
 }
 
 define-command -hidden render_jump_labels %{
@@ -97,7 +97,7 @@ define-command -hidden open_jump_prompt -params 2 %{
 
 define-command -hidden handle_jump_input -params 2 %{
   evaluate-commands -save-regs '^/' -draft -verbatim try %{
-    open_jump_label_selection_map_option_buffer
+    open_jump_map_buffer
     set-register / "\A\Q%arg{1}\E=(\d+\.\d+,\d+\.\d+)\z"
     execute-keys 's<ret>'
     evaluate-commands -draft -client %val{client} %exp{
@@ -108,16 +108,10 @@ define-command -hidden handle_jump_input -params 2 %{
   }
 }
 
-define-command -hidden create_jump_state_from_words_in_viewport %{
-  create_jump_state_from_selections_in_viewport %{
-    execute-keys 's\w+<ret><a-i>w'
-  }
-}
-
-define-command -hidden create_jump_state_from_selections_in_viewport -params 1 %{
+define-command -hidden create_word_selections %{
   evaluate-commands -draft %{
     execute-keys 'gtGbx'
-    evaluate-commands %arg{1}
+    execute-keys 's\w+<ret><a-i>w'
     execute-keys '<a-k>\A.{2,}\z<ret>)'
     evaluate-commands -client %val{client} -verbatim create_jump_state %val{selections_desc}
   }
@@ -130,7 +124,7 @@ define-command -hidden create_jump_state -params .. %{
     evaluate-commands -draft %{
       edit -scratch
       execute-keys '"a<a-P>a<space><c-r>b<esc>'
-      evaluate-commands -itersel %{
+      evaluate-commands -itersel %{ # -itersel: apply to each selection
         execute-keys 's\A(\d+)\.(\d+),(\d+)\.(\d+) (.{2})\z<ret>'
         set-register dquote %exp{
           set-option -add window jump_ranges "%reg{1}.%reg{2}+2|{JumpLabel}%reg{5}"
@@ -141,26 +135,28 @@ define-command -hidden create_jump_state -params .. %{
       execute-keys -save-regs '' '%y'
       delete-buffer
     }
+    # range-specs need to start with timestamp before adding ranges
     set-option window jump_ranges %val{timestamp}
     set-option window jump_label_selection_map
     evaluate-commands %reg{dquote}
   }
 }
 
-define-command -hidden create_jump_label_selection_map_option_buffer %{
+define-command -hidden create_jump_map_buffer %{
   evaluate-commands -save-regs '"' %{
     set-register dquote %opt{jump_label_selection_map}
-    edit -scratch "jump_label_selection_map@%val{client}.option"
+    edit -scratch "jump_map@%val{client}"
     execute-keys '<a-P>'
     set-option buffer jump_selections %val{selections_desc}
+    execute-keys 'ga'
   }
 }
 
-define-command -hidden open_jump_label_selection_map_option_buffer %{
-  edit -scratch "jump_label_selection_map@%val{client}.option"
+define-command -hidden open_jump_map_buffer %{
+  edit -scratch "jump_map@%val{client}"
   select %opt{jump_selections}
 }
 
-define-command -hidden close_jump_label_selection_map_option_buffer %{
-  delete-buffer "jump_label_selection_map@%val{client}.option"
+define-command -hidden close_jump_map_buffer %{
+  delete-buffer "jump_map@%val{client}"
 }
