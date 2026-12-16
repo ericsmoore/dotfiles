@@ -35,7 +35,9 @@
 (scroll-bar-mode -1)
 
 (setq scroll-conservatively 15
-      scroll-margin 5)
+      scroll-margin 5
+      hscroll-margin 5
+      hscroll-step 1)
 
 ;; modeline
 (column-number-mode 1)
@@ -54,11 +56,12 @@
 
 (setq use-short-answers t)
 
-(setq indent-tabs-mode nil)
+(setq-default indent-tabs-mode nil)
+(setq-default tab-width 4)
 
 (add-hook 'java-mode-hook
           (lambda ()
-            (setq indent-tabs-mode nil)))
+            (setq indent-tabs-mode t)))
 
 (global-auto-revert-mode 1)
 (delete-selection-mode 1)
@@ -74,7 +77,14 @@
   (setq dired-dwim-target t)
   (setq dired-omit-files "\\.DS_Store"
 	dired-omit-verbose nil))
- 	
+
+
+(use-package eglot
+  :hook (java-mode . eglot-ensure)
+  :config
+  (add-to-list 'eglot-server-programs
+               '(java-mode . ("jdtls"))))
+
 ;; completion
 (setq completion-auto-help nil
       tab-always-indent t)
@@ -149,8 +159,7 @@
 
 (use-package markdown-mode
   :ensure t
-  :hook (markdown-mode . visual-line-mode)
-  :hook ())
+  :hook (markdown-mode . visual-line-mode))
 
 (setq sentence-end-double-space nil)
 
