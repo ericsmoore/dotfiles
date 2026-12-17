@@ -2,6 +2,7 @@
 
 ;; set up default frame, maximized and without ui junk
 (push '(fullscreen . maximized) default-frame-alist)
+(push '(internal-border-width . 10) default-frame-alist)
 (push '(menu-bar-lines . 0) default-frame-alist)
 (push '(tool-bar-lines . 0) default-frame-alist)
 (push '(vertical-scroll-bars) default-frame-alist)

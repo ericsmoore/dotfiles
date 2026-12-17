@@ -35,6 +35,9 @@ input * {
 input "type:keyboard" {
     repeat_delay 250
     repeat_rate 30
+    xkb_layout us
+    xkb_variant colemak_dh
+    xkb_options caps:escape
 }
 
 ### Key bindings
@@ -137,7 +140,7 @@ bindsym F12 exec grim -g "$(slurp)"
 
 ### Apperance:
 
-font pango:commitmono 14px
+font pango:input 15px
 
 default_border pixel 2
 smart_borders on
@@ -180,7 +183,7 @@ client.urgent           $c11 $c11 $fg $c11 $c11
 # Read `man 5 sway-bar` for more information about this section.
 bar {
     position bottom
-    font pango:commitmono 12
+    font pango:input 15
 
     # When the status_command prints a new line to stdout, swaybar updates.
     # The default just shows the current date and time.
