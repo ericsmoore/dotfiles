@@ -1,6 +1,7 @@
 ;;; -*- lexical-binding: t; -*-
 
 ;; set up default frame, maximized and without ui junk
+(push '(background-color . "#181818") default-frame-alist)
 (push '(fullscreen . maximized) default-frame-alist)
 (push '(internal-border-width . 10) default-frame-alist)
 (push '(menu-bar-lines . 0) default-frame-alist)

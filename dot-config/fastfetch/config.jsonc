@@ -21,23 +21,18 @@
     "os",
     "host",
     "kernel",
-    "uptime",
-    "shell",
     "wm",
     "terminal",
+    "shell",
     "separator",
+    "uptime",
     "cpu",
     "gpu",
     "memory",
     "disk",
     "separator",
     "datetime",
-    {
-      "type": "battery",
-      "format": "{capacity} [{status}]",
-    },
-    "wifi",
-    "bluetooth",
-    "separator",
+    "weather",
+    "break"
   ]
 }

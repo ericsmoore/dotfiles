@@ -1,8 +1,8 @@
 [window]
 dimensions.columns = 90
 dimensions.lines = 35
-padding.x = 8
-padding.y = 8
+padding.x = 10
+padding.y = 10
 option_as_alt = "Both"
 
 [mouse]
@@ -12,9 +12,7 @@ hide_when_typing = true
 save_to_clipboard = true
 
 [font]
-size = 20
-offset.x = 2
-offset.y = 2
+size = 16
 
 [font.normal]
 family = "Input Mono"
@@ -36,7 +34,8 @@ import = ["~/.config/alacritty/ashen.toml"]
 
 [keyboard]
 bindings = [
-{ key = "[", mods = "Command", action = "SelectPreviousTab" },
-{ key = "]", mods = "Command", action = "SelectNextTab",},
-{ key = "Enter", mods = "Command", action = "ToggleFullscreen",}
+  { key = "[", mods = "Command", action = "SelectPreviousTab" },
+  { key = "]", mods = "Command", action = "SelectNextTab"},
+  { key = "Enter", mods = "Command", action = "ToggleFullscreen"},
+  { key = "n", mods = "Super", action = "SpawnNewInstance"}
 ]
