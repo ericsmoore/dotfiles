@@ -9,8 +9,7 @@ set $right l
 
 workspace_layout tabbed
 set $term alacritty
-set $menu wmenu-run
-
+set $menu wmenu-run -ib -f 'input mono 14' -N 121212 -n f5f5f5 -S 383838
 input * {
     natural_scroll enabled
 }
@@ -122,7 +121,7 @@ bindsym F5 exec grim -g "$(slurp)"
 
 ### Apperance:
 
-font pango:input mono 15px
+font pango:input mono 14
 
 default_border pixel 2
 smart_borders on

@@ -1,0 +1,5 @@
+(defsrc 
+  caps  lctl lmet lalt  ralt rmeta rctl)
+
+(deflayer base
+  esc   lmet lalt lctl  rctl lalt  rmet)
